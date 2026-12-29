@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code 生成工作室 — 日常、活動與通訊必備工具</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143b3e'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23dff3eb' stroke-width='2'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='none' stroke='%23dff3eb' stroke-width='2'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='none' stroke='%23dff3eb' stroke-width='2'/%3E%3Crect x='18' y='18' width='4' height='4' rx='0.8' fill='%23dff3eb'/%3E%3Crect x='23' y='23' width='3' height='3' rx='0.6' fill='%23dff3eb'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button id="menuBtn" class="icon-btn" type="button" aria-label="開啟選單與紀錄" title="選單與歷史紀錄">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+
+        <a href="#top" class="brand" aria-label="返回頂部">
+          <div class="brand-text">
+            <span class="brand-title">QR Code 生成工作室</span>
+            <span class="brand-sub">日常、活動與通訊必備工具</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="topbar-search">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="toolSearch"
+          type="text"
+          placeholder="搜尋工具，例如：WhatsApp、Wi-Fi、報名、行事曆"
+          autocomplete="off"
+          aria-label="搜尋 QR Code 工具"
+        />
+        <button id="clearSearchBtn" class="search-clear hidden" type="button" aria-label="清除搜尋">×</button>
+      </div>
+
+      <div class="topbar-right">
+        <button id="historyBtn" class="nav-pill-btn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+          <span>紀錄</span>
+          <span id="historyCount" class="count-badge">0</span>
+        </button>
+        <button id="helpBtn" class="nav-text-btn" type="button">使用說明</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero Banner -->
+    <section class="hero-banner" aria-label="介紹橫幅">
+      <div class="hero-content">
+        <p class="hero-eyebrow">免費・本機運算・無水印</p>
+        <h1 class="hero-title">QR Code 生成工作室</h1>
+        <p class="hero-desc">將網址、Wi-Fi、WhatsApp、活動報名表同聯絡資訊，一鍵製作成清晰美觀的 QR Code。</p>
+        <div class="hero-actions">
+          <button id="startBtn" class="hero-cta" type="button">開始製作</button>
+          <button id="sampleQuickBtn" class="hero-ghost" type="button">試用示範資料</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-qr-card">
+          <svg width="112" height="112" viewBox="0 0 112 112" fill="none">
+            <rect x="4" y="4" width="104" height="104" rx="18" fill="#FFFFFF"/>
+            <g fill="#143B3E">
+              <rect x="16" y="16" width="24" height="24" rx="5"/>
+              <rect x="21" y="21" width="14" height="14" rx="2.5" fill="#FFFFFF"/>
+              <rect x="24.5" y="24.5" width="7" height="7" rx="1.5"/>
+
+              <rect x="72" y="16" width="24" height="24" rx="5"/>
+              <rect x="77" y="21" width="14" height="14" rx="2.5" fill="#FFFFFF"/>
+              <rect x="80.5" y="24.5" width="7" height="7" rx="1.5"/>
+
+              <rect x="16" y="72" width="24" height="24" rx="5"/>
+              <rect x="21" y="77" width="14" height="14" rx="2.5" fill="#FFFFFF"/>
+              <rect x="24.5" y="80.5" width="7" height="7" rx="1.5"/>
+
+              <rect x="47" y="17" width="8" height="8" rx="2" fill="#1C8C73"/>
+              <rect x="59" y="17" width="7" height="7" rx="2"/>
+              <rect x="47" y="29" width="7" height="7" rx="2"/>
+              <rect x="58" y="29" width="8" height="8" rx="2" fill="#1C8C73"/>
+
+              <rect x="17" y="48" width="8" height="8" rx="2"/>
+              <rect x="29" y="48" width="8" height="8" rx="2" fill="#1C8C73"/>
+              <rect x="45" y="45" width="22" height="22" rx="6" fill="#E3F5EE"/>
+              <rect x="50.5" y="50.5" width="11" height="11" rx="3" fill="#143B3E"/>
+              <rect x="74" y="48" width="8" height="8" rx="2"/>
+              <rect x="86" y="48" width="8" height="8" rx="2" fill="#1C8C73"/>
+
+              <rect x="47" y="74" width="8" height="8" rx="2"/>
+              <rect x="59" y="74" width="8" height="8" rx="2" fill="#1C8C73"/>
+              <rect x="74" y="72" width="10" height="10" rx="2.5"/>
+              <rect x="86" y="85" width="10" height="10" rx="2.5"/>
+              <rect x="47" y="86" width="10" height="9" rx="2.5"/>
+              <rect x="61" y="86" width="8" height="8" rx="2"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- QR Code Purpose Selector -->
+    <section class="selector-section" aria-label="選擇 QR Code 用途">
+      <div class="section-heading-row">
+        <h2 class="section-title">選擇 QR Code 用途</h2>
+        <span id="searchResultHint" class="search-hint hidden"></span>
+      </div>
+
+      <div id="categoryBasic" class="category-block">
+        <h3 class="category-label">基本格式</h3>
+        <div id="basicToolsGrid" class="tools-grid" role="tablist" aria-label="基本格式工具"></div>
+      </div>
+
+      <div id="categoryDaily" class="category-block">
+        <h3 class="category-label">日常與活動常用</h3>
+        <div id="dailyToolsGrid" class="tools-grid" role="tablist" aria-label="日常與活動常用工具"></div>
+      </div>
+
+      <div id="noToolMatch" class="empty-search hidden">
+        <p>找不到符合「<strong id="noMatchKeyword"></strong>」的工具。</p>
+        <button id="resetSearchBtn" class="btn btn-soft" type="button">顯示全部 14 種工具</button>
+      </div>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <section id="workspace" class="workspace-grid" aria-label="製作與預覽工作區">
+      <!-- Left: Editor Card -->
+      <div class="panel-card editor-card">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span id="editorIconBadge" class="tool-icon-badge badge-lg"></span>
+            <div>
+              <h2 id="editorTitle" class="panel-title">網址</h2>
+              <p id="editorSubtitle" class="panel-subtitle">輸入網頁連結，掃描後直接於瀏覽器開啟</p>
+            </div>
+          </div>
+          <div class="panel-header-actions">
+            <button id="fillSampleBtn" class="btn-chip" type="button" title="填入示範內容">填入範例</button>
+            <button id="clearFormBtn" class="btn-chip btn-chip-muted" type="button" title="清空目前欄位">清空</button>
+          </div>
+        </div>
+
+        <div id="toolTipBox" class="tool-tip hidden"></div>
+
+        <!-- Dynamic Tool Form -->
+        <form id="toolForm" class="tool-form" novalidate></form>
+
+        <!-- Style & Appearance Studio -->
+        <div class="style-section">
+          <div class="style-header">
+            <h3 class="style-title">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r="2.5"></circle>
+                <circle cx="17.5" cy="10.5" r="2.5"></circle>
+                <circle cx="8.5" cy="7.5" r="2.5"></circle>
+                <circle cx="6.5" cy="12.5" r="2.5"></circle>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9z"></path>
+              </svg>
+              外觀與進階自訂
+            </h3>
+            <button id="resetStyleBtn" class="btn-link" type="button">重設外觀</button>
+          </div>
+
+          <div class="style-tabs" role="tablist">
+            <button class="style-tab active" type="button" data-style-tab="colors">配色與形狀</button>
+            <button class="style-tab" type="button" data-style-tab="logo">中心 Logo</button>
+            <button class="style-tab" type="button" data-style-tab="frame">邊框與標題</button>
+            <button class="style-tab" type="button" data-style-tab="advanced">進階設定</button>
+          </div>
+
+          <!-- Tab 1: Colors & Shapes -->
+          <div class="style-pane active" data-style-pane="colors">
+            <div class="field-group">
+              <label class="field-label">快捷配色主題</label>
+              <div id="colorPresets" class="color-presets"></div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="fgColorInput">前景色（二維碼點）</label>
+                <div class="color-picker-wrap">
+                  <input id="fgColorInput" type="color" value="#143B3E" />
+                  <input id="fgColorText" type="text" value="#143B3E" maxlength="7" aria-label="前景色十六進位碼" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="bgColorInput">背景色</label>
+                <div class="color-picker-wrap">
+                  <input id="bgColorInput" type="color" value="#FFFFFF" />
+                  <input id="bgColorText" type="text" value="#FFFFFF" maxlength="7" aria-label="背景色十六進位碼" />
+                </div>
+              </div>
+            </div>
+
+            <div id="contrastAlert" class="contrast-alert hidden"></div>
+
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label">點狀樣式</label>
+                <div id="dotStyleOptions" class="seg-group">
+                  <button type="button" class="seg-btn" data-dot="square">經典</button>
+                  <button type="button" class="seg-btn active" data-dot="rounded">圓角</button>
+                  <button type="button" class="seg-btn" data-dot="dots">圓點</button>
+                  <button type="button" class="seg-btn" data-dot="classy">流暢</button>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">定位角樣式</label>
+                <div id="cornerStyleOptions" class="seg-group">
+                  <button type="button" class="seg-btn" data-corner="square">方形</button>
+                  <button type="button" class="seg-btn active" data-corner="rounded">圓角</button>
+                  <button type="button" class="seg-btn" data-corner="circle">圓形</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Center Logo -->
+          <div class="style-pane" data-style-pane="logo">
+            <div class="field-group">
+              <label class="field-label">內建快捷圖示</label>
+              <div id="logoPresetGrid" class="logo-preset-grid"></div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label">或上傳自訂 Logo（PNG / JPG / SVG）</label>
+              <div class="upload-row">
+                <label class="upload-dropzone" for="customLogoInput">
+                  <input id="customLogoInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden />
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span id="uploadLogoLabel">點擊選擇圖片上傳</span>
+                </label>
+                <button id="removeLogoBtn" class="btn btn-soft hidden" type="button">移除 Logo</button>
+              </div>
+              <p class="field-hint">加入中心 Logo 時，系統會自動提升容錯率至 H 級，確保手機掃描依然流暢。</p>
+            </div>
+          </div>
+
+          <!-- Tab 3: Frame & Caption -->
+          <div class="style-pane" data-style-pane="frame">
+            <div class="field-group">
+              <label class="field-label">邊框樣式</label>
+              <div id="frameStyleOptions" class="seg-group seg-group-4">
+                <button type="button" class="seg-btn active" data-frame="none">無邊框</button>
+                <button type="button" class="seg-btn" data-frame="bottom-pill">提示條</button>
+                <button type="button" class="seg-btn" data-frame="card">簡約卡</button>
+                <button type="button" class="seg-btn" data-frame="poster">海報卡</button>
+              </div>
+            </div>
+
+            <div id="captionFields" class="caption-fields hidden">
+              <div class="field-group">
+                <label class="field-label" for="frameCaptionInput">主標題文字</label>
+                <input id="frameCaptionInput" type="text" placeholder="例如：掃描立即報名" maxlength="28" />
+                <div class="quick-chips" id="captionQuickChips">
+                  <button type="button" class="mini-chip" data-caption="掃描立即開啟">掃描立即開啟</button>
+                  <button type="button" class="mini-chip" data-caption="掃描立即報名">掃描立即報名</button>
+                  <button type="button" class="mini-chip" data-caption="掃描連接 Wi-Fi">掃描連接 Wi-Fi</button>
+                  <button type="button" class="mini-chip" data-caption="WhatsApp 聯絡我們">WhatsApp 聯絡我們</button>
+                </div>
+              </div>
+              <div class="field-group" id="subcaptionFieldGroup">
+                <label class="field-label" for="frameSubcaptionInput">副標題 / 補充說明（選填）</label>
+                <input id="frameSubcaptionInput" type="text" placeholder="例如：使用手機相機對準即可開啟" maxlength="40" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Advanced -->
+          <div class="style-pane" data-style-pane="advanced">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label class="field-label" for="eccSelect">容錯等級（Error Correction）</label>
+                <select id="eccSelect">
+                  <option value="L">L 級 (7%) — 點數最精簡</option>
+                  <option value="M" selected>M 級 (15%) — 平衡推薦</option>
+                  <option value="Q">Q 級 (25%) — 較高容錯</option>
+                  <option value="H">H 級 (30%) — 適合加 Logo / 列印</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="exportSizeSelect">PNG 匯出解析度</label>
+                <select id="exportSizeSelect">
+                  <option value="512">512 px（網頁 / 簡報用）</option>
+                  <option value="1024" selected>1024 px（高清推薦）</option>
+                  <option value="2048">2048 px（印刷海報超高清）</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="marginRange">靜音留白邊距（Quiet Zone）：<strong id="marginValue">4</strong> 格</label>
+              <input id="marginRange" type="range" min="1" max="8" value="4" />
+              <p class="field-hint">建議保留至少 2–4 格留白邊距，以確保各款手機鏡頭快速識別。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Preview Card -->
+      <aside class="panel-card preview-card" aria-label="QR Code 預覽">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="tool-icon-badge badge-lg preview-badge">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="3" height="3"></rect>
+                <path d="M18 18h3v3h-3z"></path>
+                <path d="M14 21h2"></path>
+                <path d="M21 14v2"></path>
+              </svg>
+            </span>
+            <div>
+              <h2 class="panel-title">QR Code 預覽</h2>
+              <p class="panel-subtitle">輸入內容後即時自動更新</p>
+            </div>
+          </div>
+          <span id="previewStatus" class="status-pill status-ready">已就緒</span>
+        </div>
+
+        <div class="preview-stage" id="previewStage">
+          <div id="previewEmpty" class="preview-empty hidden">
+            <div class="empty-qr-icon">
+              <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 19h2M19 14v2" stroke-linecap="round"></path>
+              </svg>
+            </div>
+            <p class="empty-title">請先喺左邊輸入內容</p>
+            <p class="empty-desc">或者點擊「填入範例」立即預覽效果</p>
+          </div>
+          <canvas id="qrCanvas" class="qr-canvas" aria-label="產生的 QR Code 預覽圖"></canvas>
+        </div>
+
+        <div id="previewError" class="error-banner hidden"></div>
+
+        <!-- QR Metadata Bar -->
+        <div class="meta-bar" id="qrMetaBar">
+          <span class="meta-item">版本：<strong id="metaVersion">—</strong></span>
+          <span class="meta-dot">•</span>
+          <span class="meta-item">容錯：<strong id="metaEcc">—</strong></span>
+          <span class="meta-dot">•</span>
+          <span class="meta-item">字元：<strong id="metaLength">0</strong></span>
+          <button id="togglePayloadBtn" class="meta-toggle" type="button">檢視編碼內容</button>
+        </div>
+
+        <div id="payloadDrawer" class="payload-box hidden">
+          <div class="payload-head">
+            <span>QR 原始編碼字串</span>
+            <button id="copyPayloadBtn" class="btn-link" type="button">複製字串</button>
+          </div>
+          <pre id="payloadText"></pre>
+        </div>
+
+        <!-- Primary Download Buttons -->
+        <div class="action-primary-grid">
+          <button id="downloadPngBtn" class="btn btn-primary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            下載 PNG 圖片
+          </button>
+          <button id="downloadSvgBtn" class="btn btn-secondary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            下載 SVG 向量
+          </button>
+        </div>
+
+        <!-- Secondary Utility Buttons -->
+        <div class="action-secondary-grid">
+          <button id="copyImgBtn" class="btn btn-soft" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            複製圖片
+          </button>
+          <button id="printBtn" class="btn btn-soft" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            列印
+          </button>
+          <button id="saveHistoryBtn" class="btn btn-soft" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            儲存紀錄
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="site-footer">
+      <p>QR Code 生成工作室 — 所有資料均於你的瀏覽器本機生成，不會上傳至任何伺服器，離線亦可安全使用。</p>
+    </footer>
+  </main>
+
+  <!-- Side Drawer (Quick Tool Menu & Saved History) -->
+  <div id="drawerBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+  <aside id="sideDrawer" class="drawer" aria-label="工具與歷史紀錄選單" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-brand">
+        <div>
+          <strong>QR Code 生成工作室</strong>
+          <span>快速切換與本機紀錄</span>
+        </div>
+      </div>
+      <button id="closeDrawerBtn" class="icon-btn" type="button" aria-label="關閉選單">×</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" type="button" data-drawer-tab="history">已儲存紀錄</button>
+      <button class="drawer-tab" type="button" data-drawer-tab="tools">全部工具 (14)</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawerHistoryPane" class="drawer-pane active">
+        <div class="drawer-pane-top">
+          <span class="muted-small">點擊紀錄即可重新載入編輯</span>
+          <button id="clearHistoryBtn" class="btn-link danger-link" type="button">清除全部</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </div>
+
+      <div id="drawerToolsPane" class="drawer-pane">
+        <div id="drawerToolList" class="drawer-tool-list"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+    <div class="modal-backdrop" id="helpModalBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="helpModalTitle">使用說明與掃描貼士</h2>
+        <button id="closeHelpBtn" class="icon-btn" type="button" aria-label="關閉視窗">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="help-grid">
+          <div class="help-item">
+            <h4>1. 揀選用途即刻製作</h4>
+            <p>支援 14 種日常與活動常見格式（包括網址、Wi-Fi 自動連線、WhatsApp 預設訊息、行事曆活動及電子聯絡人 vCard）。</p>
+          </div>
+          <div class="help-item">
+            <h4>2. 加入中心 Logo 與邊框</h4>
+            <p>可選用內建圖示或上傳 PNG / SVG 標誌；配合「海報卡」或「提示條」邊框，印出來貼喺海報或活動現場更清晰醒目。</p>
+          </div>
+          <div class="help-item">
+            <h4>3. 確保手機掃描順暢</h4>
+            <p>請保持前景色較深、背景色較淺（系統會自動計算對比度）。如需大張印刷，建議下載 <strong>SVG 向量檔</strong> 或 <strong>2048 px PNG</strong>。</p>
+          </div>
+          <div class="help-item">
+            <h4>4. 100% 本機離線私隱保障</h4>
+            <p>本網頁所有編碼、圖片生成及歷史紀錄皆喺你嘅瀏覽器本機完成，Wi-Fi 密碼或聯絡資料絕不會傳送至外部伺服器。</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="closeHelpConfirmBtn" class="btn btn-primary" type="button">明白，開始使用</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/qrcodegen.js"></script>
+  <script src="js/qr-renderer.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
